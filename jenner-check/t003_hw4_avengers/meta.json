@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_hw4_avengers",
+  "source_file": "Hw 4.sas",
+  "source_blob_sha": "08664076dddc44d8a75ea2bf06a9023a84391616",
+  "source_commit": "4e3ce900af176ceb3253db1db0a500adcffff048",
+  "notes": "Hw 4.sas from the options statement onward; the xlsx PROC IMPORT replaced by a 15-row stand-in avengers data set in autoexec.sas. Remaining steps unchanged."
+}

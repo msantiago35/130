@@ -1,0 +1,128 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the avengers.xlsx 'Characters' sheet that the script's PROC IMPORT reads */
+5          data work.avengers;
+6          	input Name :$20. Appearances AvengersIntro :mmddyy10. Sex;
+7          	format AvengersIntro mmddyy10.;
+8          	datalines;
+24         ;
+25         run;
+NOTE: DATA WORK.AVENGERS
+
+NOTE: Processing inline DATALINES (15 lines)
+
+NOTE: The data set WORK.AVENGERS has 15 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26
+27         options date pageno=10;
+NOTE: Option PAGENO changed to 10.
+28         proc print data=avengers;
+29         run;
+NOTE: PROC PRINT data=WORK.AVENGERS
+
+NOTE: PROC PRINT completed: 15 observations printed, 4 variables
+30
+31         proc contents data=avengers;
+32         run;
+NOTE: PROC CONTENTS data=WORK.AVENGERS
+
+33
+34         ** 2a;
+35         data avengers2;
+36         	set avengers (keep=Name Appearances AvengersIntro Sex);
+37         	YearIntro = year(AvengersIntro);
+38         	Days = intck('days',AvengersIntro, mdy(10,01,2021));
+39         	Years = Days/365.25;
+40         	format Gender $6.;
+41         	format Years 5.2;
+42         	if missing(AvengersIntro) then YearIntro = 1963;
+43         	if missing(AvengersIntro) then Days = 1339;
+44         	if Sex=0 then Gender = 'Male';
+45         	else Gender = 'Female';
+46         run;
+NOTE: DATA WORK.AVENGERS2
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      4 at 39:14
+
+NOTE: There were 15 observations read from the data set WORK.AVENGERS.
+NOTE: The data set WORK.AVENGERS2 has 15 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+47         proc print; run;
+NOTE: PROC PRINT data=WORK.AVENGERS2
+
+NOTE: PROC PRINT completed: 15 observations printed, 8 variables
+48
+49         ** check 09/01/1963 date for 2a;
+50         ** use date = mdy(09/01/1963);
+51
+52
+53         ** 2b;
+54         title1 'Avenger Character History';
+55         proc print data=avengers2 label;
+56         	var Name Gender Appearances AvengersIntro YearIntro Years;
+57         	format AvengersIntro mmddyy8.;
+58         	format Appearances comma6.;
+59         	label Name = 'Character Name'
+60         		  Appearances = 'Number of Appearance'
+61         		  AvengersIntro = 'Date Introduced'
+62         		  YearIntro = 'Year Introduced'
+63         		  Years = 'Years Since Introduction';
+64
+65         run;
+NOTE: PROC PRINT data=WORK.AVENGERS2
+
+NOTE: PROC PRINT completed: 15 observations printed, 6 variables
+66
+67
+68         ** 2e;
+69         data CharPopularity;
+70         	set avengers2 (keep = Name AvengersIntro Appearances);
+71          	format AvengersIntro DATE9.;
+72          	format Appearances comma6.;
+73          	format Popularity $6.;
+74          	if Appearances < 100 then Popularity = 'low';
+75          	if Appearances >= 1000 then Popularity = 'High';
+76          	if Appearances >= 100 and Appearances < 1000 then Popularity = 'Medium';
+77          run;
+NOTE: DATA WORK.CHARPOPULARITY
+
+
+NOTE: There were 15 observations read from the data set WORK.AVENGERS2.
+NOTE: The data set WORK.CHARPOPULARITY has 15 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+78
+79
+80         ** 2f;
+81         proc sort data=CharPopularity;
+82         	by Popularity;
+83         run;
+NOTE: PROC SORT data=WORK.CHARPOPULARITY
+
+NOTE: There were 15 observations read from the data set WORK.CHARPOPULARITY.
+NOTE: The data set WORK.CHARPOPULARITY has 15 observations and 4 variables.
+NOTE: PROC SORT statement used.
+84
+85         title1 "Who's the Favorite Avenger";
+86         proc print data=CharPopularity label N;
+87         	var Name AvengersIntro;
+88         	by Popularity;
+89         	id Popularity;
+90         	pageby Popularity;
+91         	label Name = 'Character Name'
+92         		  AvengersIntro = 'Date Introduced';
+93         run;
+NOTE: PROC PRINT data=WORK.CHARPOPULARITY
+
+NOTE: PROC PRINT completed: 15 observations printed, 3 variables
+94
+95

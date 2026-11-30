@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_hw1_tech_co",
+  "source_file": "hw 1.sas",
+  "source_blob_sha": "4a9319a7bb59162764a6c952a692a7211a1a87d3",
+  "source_commit": "4e3ce900af176ceb3253db1db0a500adcffff048",
+  "notes": "Tech-company DATALINES data step and PROC PRINT from hw 1.sas, unmodified (the chicago-flights PROC PRINT reads an external library and is not included)."
+}

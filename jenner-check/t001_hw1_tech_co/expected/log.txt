@@ -1,0 +1,30 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data tech_co label;
+5          	input company$ yr_founded ceo$ revenue_2020;
+6          	label company = "Company"
+7          			yr_founded = "Year Founded"
+8          				ceo = "Chief Executive Officer"
+9          					revenue_2020 = "2020 Revenue (billions USD)";
+10         	datalines;
+16         	;
+17         	run;
+NOTE: DATA WORK.TECH_CO WORK.LABEL
+
+NOTE: Multi-output DATA step splits stream into: tech_co label
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.TECH_CO has 5 observations and 4 variables.
+NOTE: The data set WORK.LABEL has 5 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+18         proc print data=tech_co label noobs;
+19         run;
+NOTE: PROC PRINT data=WORK.TECH_CO
+
+NOTE: PROC PRINT completed: 5 observations printed, 4 variables
+20
+21

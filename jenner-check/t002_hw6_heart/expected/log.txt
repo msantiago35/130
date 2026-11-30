@@ -1,0 +1,232 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the course's hw.heart data set (20 sample rows, ordered by ChestPainType) */
+5          libname hw ".";
+NOTE: Library HW assigned path=..
+6          data hw.heart;
+7          	input Age RestingBP Cholesterol MaxHR ChestPainType $;
+8          	datalines;
+29         ;
+30         run;
+NOTE: DATA HW.HEART
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: The data set HW.HEART has 20 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+31
+32         proc print data=hw.heart;
+33         run;
+NOTE: PROC PRINT data=HW.HEART
+
+NOTE: PROC PRINT completed: 20 observations printed, 5 variables
+34
+35         proc contents data=hw.heart;
+36         run;
+NOTE: PROC CONTENTS data=HW.HEART
+
+37
+38
+39         *** 1;
+40         ** a;
+41         proc means data=hw.heart;
+42         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+43
+44         ** d;
+45         proc means data=hw.heart min median max maxdec=2;
+46         	var Age RestingBP Cholesterol MaxHR;
+47         	by ChestPainType;
+48         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+49
+50         ** e;
+51         proc means data=hw.heart min median max maxdec=2;
+52         	var Age RestingBP Cholesterol MaxHR;
+53         	class ChestPainType;
+54         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+55
+56
+57         *** 2;
+58         ** a;
+59         proc freq data=hw.heart;
+60         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+61
+62         ** b;
+63         proc format;
+64         	value Agefmt
+65         		20-29 = 'Twenties'
+66          		30-39 = 'Thirties'
+67         		40-49 = 'Forties'
+68         		50-59 = 'Fifties'
+69         		60-69 = 'Sixties'
+70         		70-79 = 'Seventies';
+71         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT Agefmt defined (6 ranges).
+72
+73         proc freq data=hw.heart;
+74         	format Age Agefmt.;
+75         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+76
+77         ** c;
+78
+79         proc freq data=hw.heart;
+80         	format Age Agefmt.;
+81         	tables Age ChestPainType;
+82         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+83
+84         ** d;
+85         proc freq data=hw.heart;
+86         	format Age Agefmt.;
+87         	tables Age * ChestPainType;
+88         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+89
+90         ** e;
+91         proc format;
+92         	value $CPTfmt
+93         		'asy'='ASY'
+94         		'TA'='ATA'
+95         		'nap'='NAP';
+96
+97         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT $CPTfmt defined (3 ranges).
+98
+99         proc freq data=hw.heart;
+100        	format Age Agefmt.;
+101        	format ChestPainType $CPTfmt.;
+102        	tables Age * ChestPainType;
+103        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+104
+105
+106        *** 3;
+107        ** a;
+108        data heart1;
+109        	set hw.heart;
+110        	if Cholesterol=0 then Cholesterol=.;
+111        	if Age=0 then Age=.;
+112        run;
+NOTE: DATA WORK.HEART1
+
+
+NOTE: There were 20 observations read from the data set HW.HEART.
+NOTE: The data set WORK.HEART1 has 20 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+113
+114        proc print data=heart1;
+115        run;
+NOTE: PROC PRINT data=WORK.HEART1
+
+NOTE: PROC PRINT completed: 20 observations printed, 5 variables
+116
+117        ** b;
+118        *need two table statements since they are both one-way;
+119
+120        proc tabulate data=heart1;
+121        	class ChestPainType Age;
+122        	var Cholesterol;
+123        	table  ChestPainType;
+124        	table Age*Cholesterol*median;
+125        	format Age Agefmt. ChestPainType $CPTfmt.;
+126        run;
+NOTE: PROC TABULATE
+127
+128        ** c;
+129        proc format;
+130        	value Cholesterolfmt
+131        		low-<200 = 'Good'
+132        		200-239 = 'Borderline'
+133        		240-high = 'High';
+134        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT Cholesterolfmt defined (3 ranges).
+135
+136        proc print data=heart1;
+137        	format Cholesterol Cholesterolfmt.;
+138        run;
+NOTE: PROC PRINT data=WORK.HEART1
+
+NOTE: PROC PRINT completed: 20 observations printed, 5 variables
+139
+140        ** d;
+141        proc tabulate data=heart1;
+142        	class Age Cholesterol;
+143        	table Age all,
+144        		  Cholesterol all;
+145        	format Cholesterol Cholesterolfmt. Age Agefmt.;
+146        run;
+NOTE: PROC TABULATE
+147
+148        ** g;
+149        proc tabulate data=heart1;
+150        	class Age Cholesterol;
+151        	var MaxHR;
+152        	table Age, Cholesterol*MaxHR*mean;
+153        	format Cholesterol Cholesterolfmt. Age Agefmt.;
+154        run;
+NOTE: PROC TABULATE
+155
+156
+157        *** 4;
+158        ** a;
+159        ods listing file='./heart1.lst';
+160        proc report data=heart1;
+161        	column ChestPainType Age MaxHR;
+162        	format ChestPainType $CPTfmt. Age Agefmt. Cholesterol Cholesterolfmt.;
+163        run;
+NOTE: PROC REPORT data=WORK.HEART1
+
+
+NOTE: There were 20 observations read from the data set WORK.HEART1.
+NOTE: PROC REPORT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+164        ods listing close;
+165
+166        ** b;
+167        ods listing file='./heart2.lst';
+168        options nodate pageno=3;
+NOTE: Option PAGENO changed to 3.
+169        proc report data=heart1 headskip;
+170        	title 'Average Max Heart Rate by Chest Pain Type and Age Group';
+171        	column ChestPainType Age MaxHR;
+172        	define Age / group;
+173        	define ChestPainType / group width=5 'Chest Pain Type';
+174        	format ChestPainType $CPTfmt. Age Agefmt. Cholesterol Cholesterolfmt.;
+175        	define MaxHR / width=5 'Max Heart Rate' mean format=3.;
+176        	break after ChestPainType / summarize ol ul;
+177        	rbreak after /summarize dol;
+178        run;
+NOTE: PROC REPORT data=WORK.HEART1
+
+
+NOTE: There were 20 observations read from the data set WORK.HEART1.
+NOTE: PROC REPORT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+179        ods listing close;
+180

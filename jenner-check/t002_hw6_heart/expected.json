@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-11-30T04:16:02.230661Z",
+  "_captured_run_id": "r_2259440ae3d14b619ce31bf4c331b7aa",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set HW.HEART has 20 observations and 5 variables.",
+    "NOTE: PROC PRINT completed: 20 observations printed, 5 variables",
+    "NOTE: There were 20 observations read from the data set HW.HEART.",
+    "NOTE: The data set WORK.HEART1 has 20 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

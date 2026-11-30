@@ -1,0 +1,13 @@
+                                                   The Jenner System               04:15 Monday, November 30, 2026     1
+
+                                                                            2020
+                                                              Chief       Revenue
+                                                   Year     Executive    (billions
+                                     Company     Founded     Officer        USD)
+
+                                     Amazon        1994     Jassy          386.1
+                                     Apple         1976     Cook           274.5
+                                     Google        1998     Pichai         181.7
+                                     Microsof      1975     Nadella        143.0
+                                     Netflix       1997     Hastings        25.0
+

@@ -1,0 +1,138 @@
+                                                   The Jenner System               04:15 Monday, November 30, 2026    10
+
+                                                                          Avengers
+                               Obs    Name               Appearances         Intro    Sex
+
+                                 1    Iron_Man               3068       03/01/1963     0
+                                 2    Thor                   2402       09/01/1963     0
+                                 3    Hulk                   2056       09/01/1963     0
+                                 4    Wasp                   1236       09/01/1963     1
+                                 5    Captain_America        3458       03/01/1964     0
+                                 6    Hawkeye                1214       05/01/1964     0
+                                 7    Quicksilver             953       03/01/1965     0
+                                 8    Scarlet_Witch          1374       03/01/1965     1
+                                 9    Vision                  970       11/01/1968     0
+                                10    Black_Widow            1031       04/01/1964     1
+                                11    Falcon                  683                .     0
+                                12    Ms_Marvel               580                .     1
+                                13    Spider_Woman            120       07/01/1977     1
+                                14    Doctor_Strange          842                .     0
+                                15    Rocket_Raccoon           45                .     0
+
+
+                                                   The Jenner System               04:15 Monday, November 30, 2026    11
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.AVENGERS          Observations          15
+                          Member Type          DATA                   Variables             4
+                          Engine               PARQUET                Indexes               0
+                          Created              11/30/2026 04:15:47    Deleted Observations  0
+                          Last Modified        11/30/2026 04:15:47    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                             Engine/Host Dependent Information
+
+Filename           /tmp/work/r_e2ad0580584f41abbf68b633b8099d48/work/8a904a0e-fcc1-4a2e-aa59-ad83b8cd6738/avengers.parquet
+Inode Number       908740
+Access Permission  rw-r--r--
+File Size (bytes)  3383
+
+
+                                       Alphabetic List of Variables and Attributes
+
+                                     #    Variable         Type    Len    Format
+
+                                     2    Appearances      Num       8
+                                     3    AvengersIntro    Num       8    MMDDYY10.
+                                     1    Name             Char     20
+                                     4    Sex              Num       8
+
+
+                                                   The Jenner System               04:15 Monday, November 30, 2026    12
+
+                                                       Avengers            Year
+            Obs    Name               Appearances         Intro    Sex    Intro     Days    Years    Gender
+
+              1    Iron_Man               3068       03/01/1963     0      1963    21399    58.59    Male
+              2    Thor                   2402       09/01/1963     0      1963    21215    58.08    Male
+              3    Hulk                   2056       09/01/1963     0      1963    21215    58.08    Male
+              4    Wasp                   1236       09/01/1963     1      1963    21215    58.08    Female
+              5    Captain_America        3458       03/01/1964     0      1964    21033    57.59    Male
+              6    Hawkeye                1214       05/01/1964     0      1964    20972    57.42    Male
+              7    Quicksilver             953       03/01/1965     0      1965    20668    56.59    Male
+              8    Scarlet_Witch          1374       03/01/1965     1      1965    20668    56.59    Female
+              9    Vision                  970       11/01/1968     0      1968    19327    52.91    Male
+             10    Black_Widow            1031       04/01/1964     1      1964    21002    57.50    Female
+             11    Falcon                  683                .     0      1963     1339      .      Male
+             12    Ms_Marvel               580                .     1      1963     1339      .      Female
+             13    Spider_Woman            120       07/01/1977     1      1977    16163    44.25    Female
+             14    Doctor_Strange          842                .     0      1963     1339      .      Male
+             15    Rocket_Raccoon           45                .     0      1963     1339      .      Male
+
+
+                                               Avenger Character History           04:15 Monday, November 30, 2026    13
+
+                                                    Number of       Date          Year        Years Since
+               Obs    Character Name     Gender    Appearance    Introduced    Introduced    Introduction
+
+                 1    Iron_Man           Male         3,068       03/01/63        1963           58.59
+                 2    Thor               Male         2,402       09/01/63        1963           58.08
+                 3    Hulk               Male         2,056       09/01/63        1963           58.08
+                 4    Wasp               Female       1,236       09/01/63        1963           58.08
+                 5    Captain_America    Male         3,458       03/01/64        1964           57.59
+                 6    Hawkeye            Male         1,214       05/01/64        1964           57.42
+                 7    Quicksilver        Male           953       03/01/65        1965           56.59
+                 8    Scarlet_Witch      Female       1,374       03/01/65        1965           56.59
+                 9    Vision             Male           970       11/01/68        1968           52.91
+                10    Black_Widow        Female       1,031       04/01/64        1964           57.50
+                11    Falcon             Male           683              .        1963             .
+                12    Ms_Marvel          Female         580              .        1963             .
+                13    Spider_Woman       Female         120       07/01/77        1977           44.25
+                14    Doctor_Strange     Male           842              .        1963             .
+                15    Rocket_Raccoon     Male            45              .        1963             .
+
+
+                                               Who's the Favorite Avenger          04:15 Monday, November 30, 2026    14
+
+                                                                          Date
+                                      Popularity    Character Name     Introduced
+
+                                        High        Iron_Man            01MAR1963
+                                                    Thor                01SEP1963
+                                                    Hulk                01SEP1963
+                                                    Wasp                01SEP1963
+                                                    Captain_America     01MAR1964
+                                                    Hawkeye             01MAY1964
+                                                    Scarlet_Witch       01MAR1965
+                                                    Black_Widow         01APR1964
+
+                                                         N = 8
+
+                                               Who's the Favorite Avenger          04:15 Monday, November 30, 2026    15
+
+                                                                          Date
+                                      Popularity    Character Name     Introduced
+
+                                        Medium      Quicksilver         01MAR1965
+                                                    Vision              01NOV1968
+                                                    Falcon                      .
+                                                    Ms_Marvel                   .
+                                                    Spider_Woman        01JUL1977
+                                                    Doctor_Strange              .
+
+                                                         N = 6
+
+                                               Who's the Favorite Avenger          04:15 Monday, November 30, 2026    16
+
+                                                                          Date
+                                      Popularity    Character Name     Introduced
+
+                                        low         Rocket_Raccoon              .
+
+                                                         N = 1
+

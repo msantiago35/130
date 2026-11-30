@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_hw6_heart",
+  "source_file": "HW6.sas",
+  "source_blob_sha": "4003734050830a44d7a1fbed410d2ad257b8a5d0",
+  "source_commit": "4e3ce900af176ceb3253db1db0a500adcffff048",
+  "notes": "HW6.sas (MEANS, FREQ, FORMAT, TABULATE, PRINT, REPORT); hw.heart replaced by a 20-row stand-in data set in autoexec.sas and the two ODS listing paths made relative. Analysis steps unchanged."
+}
